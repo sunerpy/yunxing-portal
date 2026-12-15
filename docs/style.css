@@ -1,0 +1,157 @@
+/* Hallmark · modern-minimal · split masthead · Voltip visual reference */
+:root {
+  color-scheme: light dark;
+  --paper: #fbfcfe;
+  --ink: #0b1220;
+  --line: #dbe5ed;
+  --art-base: #e8f1f6;
+  --art-light: #f8fcff;
+  --art-shade: #bfd9e6;
+  --art-line: #8fb4c7;
+  --art-strong: #367a97;
+  --art-dim: #b4d0df;
+  --font: "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 6vw, 4.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101827;
+    --ink: #f2f7fb;
+    --line: #364555;
+    --art-base: #233b50;
+    --art-light: #35546b;
+    --art-shade: #182a3d;
+    --art-line: #527f97;
+    --art-strong: #88c3dc;
+    --art-dim: #3d6076;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.portal {
+  display: grid;
+  width: min(72rem, calc(100% - 2 * var(--gutter)));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 9vh, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  align-items: center;
+  align-content: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.85vw + 0.45rem, 5.1rem);
+  font-weight: 750;
+  line-height: 1.17;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+
+h1 span {
+  display: block;
+}
+
+.artwork {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.12;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: clamp(1.2rem, 2vw, 1.8rem);
+  background:
+    radial-gradient(ellipse at 21% 12%, var(--art-light), transparent 68%),
+    linear-gradient(142deg, var(--art-base), var(--art-shade));
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  border-radius: 50%;
+}
+
+.orbit-wide {
+  width: 88%;
+  height: 61%;
+  border: 1px solid var(--art-line);
+}
+
+.orbit-middle {
+  width: 74%;
+  height: 44%;
+  border: 1px solid var(--art-strong);
+}
+
+.orbit-core {
+  width: 53%;
+  height: 29%;
+  border: 1px solid var(--art-dim);
+  background: radial-gradient(ellipse at 43% 33%, var(--art-light), var(--art-base) 66%, var(--art-shade));
+}
+
+.orbit-dot {
+  position: absolute;
+  top: 25%;
+  left: 77%;
+  width: 3.6%;
+  aspect-ratio: 1;
+  border: 2px solid var(--art-light);
+  border-radius: 50%;
+  background: var(--art-strong);
+}
+
+@media (max-width: 46rem) {
+  .portal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4.2rem);
+  }
+
+  .artwork {
+    aspect-ratio: 1.65;
+  }
+
+  .orbit-wide {
+    width: 72%;
+    height: 77%;
+  }
+
+  .orbit-middle {
+    width: 61%;
+    height: 58%;
+  }
+
+  .orbit-core {
+    width: 43%;
+    height: 40%;
+  }
+
+  .orbit-dot {
+    left: 72%;
+    top: 24%;
+  }
+}
